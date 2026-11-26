@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BMTC Smart Transit Assistant: Complete Master Course</title>
+  <style>
+    :root {
+      --bg-color: #faf9f6;
+      --sidebar-bg: #0f172a;
+      --sidebar-text: #94a3b8;
+      --sidebar-active: #38bdf8;
+      --text-color: #1e293b;
+      --text-muted: #64748b;
+      --accent: #6366f1;
+      --accent-light: #e0e7ff;
+      --border: #e2e8f0;
+      --card-bg: #ffffff;
+      --code-bg: #1e293b;
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+      --error-bg: #fef2f2;
+      --error-border: #ef4444;
+      --font-serif: "ETBembo", "Palatino", "Georgia", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "Fira Code", Consolas, Monaco, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-family: var(--font-serif);
+      font-size: 19px;
+      line-height: 1.65;
+      margin: 0;
+      padding: 0;
+      display: flex;
+    }
+
+    /* Fixed Sidebar Navigation */
+    #sidebar {
+      width: 320px;
+      height: 100vh;
+      position: sticky;
+      top: 0;
+      background: var(--sidebar-bg);
+      color: var(--sidebar-text);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      padding: 24px 20px;
+      overflow-y: auto;
+      border-right: 1px solid #1e293b;
+      flex-shrink: 0;
+    }
+
+    #sidebar h3 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #64748b;
+      margin: 20px 0 10px 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-bottom: 4px;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: #64748b;
+      margin-bottom: 20px;
+    }
+
+    .nav-link {
+      display: block;
+      color: var(--sidebar-text);
+      text-decoration: none;
+      padding: 7px 10px;
+      border-radius: 6px;
+      margin-bottom: 2px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-link:hover {
+      background: #1e293b;
+      color: #f8fafc;
+    }
+
+    .nav-link.active {
+      background: #1e293b;
+      color: var(--sidebar-active);
+      font-weight: 600;
+    }
+
+    /* Main Content Area */
+    #content {
+      flex: 1;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 50px 30px 140px;
+    }
+
+    .lesson-section {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 44px 40px;
+      margin-bottom: 60px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background-color: var(--accent-light);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    h1, h2 {
+      font-family: var(--font-serif);
+      color: #0f172a;
+      line-height: 1.25;
+      font-weight: 700;
+    }
+
+    h1 { font-size: 34px; margin: 0 0 8px 0; }
+    h2 { font-size: 24px; margin-top: 36px; margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+
+    .subtitle {
+      font-family: var(--font-sans);
+      color: var(--text-muted);
+      font-size: 16px;
+      margin: 0 0 24px 0;
+    }
+
+    p { margin-bottom: 18px; }
+
+    code {
+      font-family: var(--font-mono);
+      background-color: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.88em;
+      color: #8b5cf6;
+    }
+
+    pre {
+      background-color: var(--code-bg);
+      color: #f8fafc;
+      padding: 16px 20px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      line-height: 1.5;
+      margin: 20px 0;
+    }
+
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+    }
+
+    .callout {
+      background-color: #f8fafc;
+      border-left: 4px solid var(--accent);
+      padding: 14px 18px;
+      border-radius: 0 8px 8px 0;
+      margin: 22px 0;
+      font-family: var(--font-sans);
+      font-size: 15px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      margin: 20px 0;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    th { background: #f8fafc; font-weight: 600; }
+
+    /* Interactive Quiz */
+    .quiz-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      margin: 30px 0 10px 0;
+    }
+
+    .quiz-q {
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 16px;
+      margin-bottom: 14px;
+      color: #0f172a;
+    }
+
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      padding: 11px 15px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      cursor: pointer;
+      margin-bottom: 8px;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .quiz-opt:hover { background: #f1f5f9; }
+
+    .quiz-opt.correct {
+      background: var(--success-bg) !important;
+      border-color: var(--success-border) !important;
+      color: #065f46 !important;
+      font-weight: 600;
+    }
+
+    .quiz-opt.incorrect {
+      background: var(--error-bg) !important;
+      border-color: var(--error-border) !important;
+      color: #991b1b !important;
+    }
+
+    .feedback {
+      display: none;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      padding: 10px 14px;
+      border-radius: 6px;
+      margin-top: 10px;
+    }
+
+    .feedback.show { display: block; }
+
+    /* Print & Responsive PDF Optimization */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 16mm 14mm 16mm 14mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 14px !important;
+        line-height: 1.55 !important;
+        display: block !important;
+      }
+
+      #sidebar {
+        display: none !important;
+      }
+
+      #content {
+        max-width: 100% !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      .lesson-section {
+        page-break-after: always !important;
+        break-after: page !important;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        padding: 24px 26px !important;
+        margin-bottom: 24px !important;
+        background: #ffffff !important;
+      }
+
+      .lesson-section:last-child {
+        page-break-after: avoid !important;
+        break-after: avoid !important;
+      }
+
+      pre, table, .quiz-box, .callout {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+
+      pre {
+        background-color: #0f172a !important;
+        color: #f8fafc !important;
+        font-size: 11.5px !important;
+        padding: 12px 14px !important;
+        white-space: pre-wrap !important;
+        word-break: break-word !important;
+      }
+
+      h1 {
+        font-size: 24px !important;
+        margin-top: 0 !important;
+      }
+
+      h2 {
+        font-size: 18px !important;
+        margin-top: 20px !important;
+        margin-bottom: 8px !important;
+      }
+
+      .subtitle {
+        font-size: 13.5px !important;
+        margin-bottom: 16px !important;
+      }
+
+      .quiz-box {
+        background: #f8fafc !important;
+        border: 1px solid #e2e8f0 !important;
+        padding: 14px 16px !important;
+        margin: 18px 0 !important;
+      }
+
+      .quiz-opt {
+        border: 1px solid #cbd5e1 !important;
+        padding: 8px 12px !important;
+        font-size: 12.5px !important;
+        margin-bottom: 6px !important;
+        background: #ffffff !important;
+      }
+
+      .quiz-opt[onclick*="true"] {
+        background-color: #ecfdf5 !important;
+        border-color: #10b981 !important;
+        color: #065f46 !important;
+        font-weight: 600 !important;
+      }
+
+      .quiz-opt[onclick*="true"]::before {
+        content: "✓ Correct Answer: ";
+        font-weight: bold;
+        color: #059669;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Sidebar -->
+  <div id="sidebar">
+    <div class="brand-title">BMTC Smart Transit</div>
+    <div class="brand-sub">Complete Master Course</div>
+
+    <h3>Curriculum</h3>
+    <a href="#lesson-1" class="nav-link">01. Big Picture & Pipeline</a>
+    <a href="#lesson-2" class="nav-link">02. Pandas & Data Layer</a>
+    <a href="#lesson-3" class="nav-link">03. Deterministic Heuristics</a>
+    <a href="#lesson-4" class="nav-link">04. Prompt Engineering (Gemini)</a>
+    <a href="#lesson-5" class="nav-link">05. Multilingual & Voice TTS</a>
+    <a href="#lesson-6" class="nav-link">06. Dijkstra Graph Search</a>
+    <a href="#lesson-7" class="nav-link">07. Streamlit UI & Reactive State</a>
+    <a href="#lesson-8" class="nav-link">08. Incident Reports & Pitching</a>
+
+    <h3>Reference Cheatsheets</h3>
+    <a href="#ref-arch" class="nav-link">Ref 1. Architecture Overview</a>
+    <a href="#ref-dijkstra" class="nav-link">Ref 2. Dijkstra Cheatsheet</a>
+    <a href="#ref-gemini" class="nav-link">Ref 3. Gemini Prompt Cheatsheet</a>
+  </div>
+
+  <!-- Main Content -->
+  <div id="content">
+
+    <!-- LESSON 1 -->
+    <section id="lesson-1" class="lesson-section">
+      <span class="badge">Lesson 0001</span>
+      <h1>The Big Picture & The Data Pipeline</h1>
+      <p class="subtitle">Mental model of the 7-stage transit pipeline and why modular separation matters.</p>
+
+      <h2>The Problem Solved</h2>
+      <p>
+        In public transit networks like Bangalore's BMTC, buses frequently face traffic, rain, or breakdown delays. However, raw transit logs (e.g. <code>Route: 335E, Delay: 45 min</code>) are confusing and frustrating for daily commuters who lack spoken guidance, Kannada translations, and alternative route advice.
+      </p>
+
+      <h2>The 7-Step Pipeline</h2>
+      <pre><code>[Streamlit Form: app.py]
+  │
+  ├── 1. reads route info from pandas DataFrame (dataset_loader.py)
+  ├── 2. evaluates delay severity: Minor, Moderate, Critical (delay_processor.py)
+  ├── 3. sends structured prompt to Google Gemini Flash (ai_engine.py)
+  ├── 4. translates announcement to Kannada script (translator.py)
+  ├── 5. synthesizes audio files for English & Kannada (voice_generator.py)
+  ├── 6. computes shortest path via Dijkstra's algorithm (dijkstra_route.py)
+  └── 7. generates an incident log text file (report_generator.py)</code></pre>
+
+      <div class="callout">
+        <strong>Single-Responsibility Principle:</strong> Every file owns exactly one task. <code>ai_engine.py</code> knows nothing about Streamlit buttons, and <code>dijkstra_route.py</code> runs pure graph math without requiring an internet connection.
+      </div>
+
+      <div class="quiz-box">
+        <div class="quiz-q">Question: Why is modular separation vital for this architecture?</div>
+        <button class="quiz-opt" onclick="evalQuiz(this, false, 'q1')">Because Python prohibits importing multiple external libraries in one script.</button>
+        <button class="quiz-opt" onclick="evalQuiz(this, true, 'q1')">Because keeping single-responsibility modules makes code easier to test.</button>
+        <button class="quiz-opt" onclick="evalQuiz(this, false, 'q1')">Because Streamlit limits developers to a single API call per Python process.</button>
+        <div id="q1-fb" class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- LESSON 2 -->
+    <section id="lesson-2" class="lesson-section">
+      <span class="badge">Lesson 0002</span>
+      <h1>The Data Layer & Pandas Dataset Loader</h1>
+      <p class="subtitle">Filtering 4,200+ BMTC routes, column projection, and selectbox data binding.</p>
+
+      <h2>Column Projection in <code>modules/dataset_loader.py</code></h2>
+      <pre><code>import pandas as pd
+
+def load_routes():
+    df = pd.read_csv("data/routes.csv")
+    return df[['route_id', 'route_long_name']]</code></pre>
+      <p>
+        The raw dataset contains dozens of operational transit columns. The loader performs <strong>column projection</strong>: retaining only the ID and human-readable route string (e.g. <code>335E (Majestic - Kadugodi)</code>) to conserve memory.
+      </p>
+
+      <div class="quiz-box">
+        <div class="quiz-q">Question: What is the main memory benefit of column projection?</div>
+        <button class="quiz-opt" onclick="evalQuiz(this, false, 'q2')">It satisfies a strict constraint inside the Streamlit selectbox widget API.</button>
+        <button class="quiz-opt" onclick="evalQuiz(this, true, 'q2')">It reduces memory usage by discarding columns the interface never displays.</button>
+        <button class="quiz-opt" onclick="evalQuiz(this, false, 'q2')">It converts string route identifiers into cryptographic integer hashes.</button>
+        <div id="q2-fb" class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- LESSON 3 -->
+    <section id="lesson-3" class="lesson-section">
+      <span class="badge">Lesson 0003</span>
+      <h1>Deterministic Business Logic & Delay Heuristics</h1>
+      <p class="subtitle">Why fast rule engines beat Generative AI for threshold comparisons and route advice.</p>
+
+      <h2>When NOT to Use an LLM</h2>
+      <div class="callout">
+        <strong>Rule:</strong> If an outcome can be computed in 0.001 milliseconds with 100% reliability using <code>if/else</code>, do not call an external cloud model that costs money, takes 1.5 seconds, and might hallucinate.
+      </div>
+      <pre><code>def process_delay(duration):
+    if duration == "Never":
+        return "Critical"
+    duration = int(duration)
+    if duration < 10: return "Minor"
+    elif duration < 30: return "Moderate"
+    else: return "Critical"</code></pre>
+
+      <div class="quiz-box">
+        <div class="quiz-q">Question: Why is severity computed deterministically before calling Gemini?</div>
+        <button class="quiz-opt" onclick="evalQuiz(this, false, 'q3')">Because Gemini is restricted to generating text and cannot perform math.</button>
+        <button class="quiz-opt" onclick="evalQuiz(this, true, 'q3')">Because simple deterministic thresholds are zero-cost, instant, and reliable.</button>
+        <button class="quiz-opt" onclick="evalQuiz(this, false, 'q3')">Because cloud providers require formal approval for running numeric models.</button>
+        <div id="q3-fb" class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- LESSON 4 -->
+    <section id="lesson-4" class="lesson-section">
+      <span class="badge">Lesson 0004</span>
+      <h1>Prompt Engineering & Google Gemini Integration</h1>
+      <p class="subtitle">System instructions, negative constraints against asterisks, and model fallback tiers.</p>
+
+      <h2>The Negative Constraint for Speech</h2>
+      <pre><code>prompt = f"""
+You are an official BMTC Public Transport Communication Assistant.
+Generate a professional passenger announcement.
+Requirements:
+- Mention route name, delay duration, and cause.
+- Apologize for inconvenience. Keep under 80 words.
+- DO NOT use markdown formatting, bold text, or asterisks (no ** or *). Output plain spoken text only.
+"""</code></pre>
+      <div class="callout">
+        <strong>Why no asterisks?</strong> Text-to-speech synthesizers (like gTTS) literally pronounce bold markdown out loud: <em>"Asterisk asterisk BMTC Update..."</em>. Instructing Gemini to output plain spoken text eliminates this bug.
+      </div>
+
+      <div class="quiz-box">
+        <div class="quiz-q">Question: What happens if Gemini API model requests hit a rate limit?</div>
+        <button class="quiz-opt" onclick="evalQuiz(this, false, 'q4')">The Streamlit application terminates immediately with an unhandled error.</button>
+        <button class="quiz-opt" onclick="evalQuiz(this, true, 'q4')">The engine returns a pre-formatted fallback announcement without crashing.</button>
+        <button class="quiz-opt" onclick="evalQuiz(this, false, 'q4')">The server restarts the computer to purge lingering network connections.</button>
+        <div id="q4-fb" class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- LESSON 5 -->
+    <section id="lesson-5" class="lesson-section">
+      <span class="badge">Lesson 0005</span>
+      <h1>Multilingual Translation & Voice Synthesis</h1>
+      <p class="subtitle">Kannada translations, handling HTTP 429 rate limits, and gTTS speech audio.</p>
+
+      <h2>Two-Tier Translation Strategy (<code>modules/translator.py</code>)</h2>
+      <p>
+        Free translation endpoints (like <code>deep-translator</code>) often hit rate limits. Our architecture implements an automatic failover to the Gemini Flash model to translate the text into Kannada script before returning a static fallback.
+      </p>
+
+      <h2>Regex Audio Sanitizer (<code>modules/voice_generator.py</code>)</h2>
+      <pre><code>def clean_text_for_speech(text: str) -> str:
+    cleaned = re.sub(r'[*_#`~]', '', text)
+    cleaned = re.sub(r'^\s*[-+]\s+', '', cleaned, flags=re.MULTILINE)
+    return re.sub(r'\s+', ' ', cleaned).strip()</code></pre>
+
+      <div class="quiz-box">
+        <div class="quiz-q">Question: What is the benefit of having Gemini as a backup translator?</div>
+        <button class="quiz-opt" onclick="evalQuiz(this, false, 'q5')">It converts English audio files into native Kannada phonetic wave patterns.</button>
+        <button class="quiz-opt" onclick="evalQuiz(this, true, 'q5')">It guarantees translation continues when third-party libraries face rate limits.</button>
+        <button class="quiz-opt" onclick="evalQuiz(this, false, 'q5')">It speeds up audio synthesis by pre-rendering speech inside Google servers.</button>
+        <div id="q5-fb" class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- LESSON 6 -->
+    <section id="lesson-6" class="lesson-section">
+      <span class="badge">Lesson 0006</span>
+      <h1>Dijkstra's Algorithm & Graph Pathfinding</h1>
+      <p class="subtitle">Adjacency lists, min-heap priority queues, and optimal transit station paths.</p>
+
+      <h2>Graph as an Adjacency List</h2>
+      <pre><code>graph = {
+    "Majestic": {"SilkBoard": 15, "Indiranagar": 12},
+    "SilkBoard": {"BTM": 10, "Koramangala": 8},
+    "Indiranagar": {"MG Road": 7},
+    "MG Road": {"Koramangala": 9},
+    "BTM": {"Koramangala": 4},
+    "Koramangala": {}
+}</code></pre>
+      <p>
+        Dijkstra uses Python's <code>heapq</code> (min-heap) to greedily inspect the station with the smallest accumulated travel time in <code>O((V + E) log V)</code> time.
+      </p>
+
+      <div class="quiz-box">
+        <div class="quiz-q">Question: What is the shortest travel time from Majestic to Koramangala?</div>
+        <button class="quiz-opt" onclick="evalQuiz(this, true, 'q6')">23 minutes via the route Majestic -> SilkBoard -> Koramangala.</button>
+        <button class="quiz-opt" onclick="evalQuiz(this, false, 'q6')">28 minutes via the route Majestic -> Indiranagar -> Koramangala.</button>
+        <button class="quiz-opt" onclick="evalQuiz(this, false, 'q6')">35 minutes via the route Majestic -> BTM -> Koramangala direct.</button>
+        <div id="q6-fb" class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- LESSON 7 -->
+    <section id="lesson-7" class="lesson-section">
+      <span class="badge">Lesson 0007</span>
+      <h1>Streamlit UI, Reactive State & Custom CSS</h1>
+      <p class="subtitle">Streamlit's top-to-bottom execution model, column layouts, and custom CSS injection.</p>
+
+      <h2>The Reactive Execution Model</h2>
+      <div class="callout">
+        Whenever a user selects a dropdown or clicks a button, Streamlit re-runs <code>app.py</code> from top to bottom.
+      </div>
+      <p>
+        The purple theme is injected with <code>st.markdown("&lt;style&gt;...&lt;/style&gt;", unsafe_allow_html=True)</code>, and widgets are placed side-by-side using <code>st.columns([1.4, 1])</code>.
+      </p>
+
+      <div class="quiz-box">
+        <div class="quiz-q">Question: What happens when a user changes the "Select Route" dropdown?</div>
+        <button class="quiz-opt" onclick="evalQuiz(this, false, 'q7')">Streamlit sends a GraphQL mutation query to an external cloud database.</button>
+        <button class="quiz-opt" onclick="evalQuiz(this, true, 'q7')">Streamlit re-executes the Python script from line 1 with the new choice.</button>
+        <button class="quiz-opt" onclick="evalQuiz(this, false, 'q7')">Streamlit stores the change in local browser cookies without rerunning.</button>
+        <div id="q7-fb" class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- LESSON 8 -->
+    <section id="lesson-8" class="lesson-section">
+      <span class="badge">Lesson 0008</span>
+      <h1>End-to-End Synthesis, Incident Reporting & Pitching</h1>
+      <p class="subtitle">Official transit compliance memos, defending design trade-offs, and 2-min demos.</p>
+
+      <h2>Operational Incident Reporting (<code>report_generator.py</code>)</h2>
+      <pre><code>OFFICIAL BMTC INCIDENT REPORT
+Route: 335E
+Cause: Heavy Rain
+Delay Duration: 45 mins
+Severity: Critical
+Recommended Action: Passenger advisory issued. Alternative transport suggested.
+Status: Under Monitoring.</code></pre>
+
+      <div class="quiz-box">
+        <div class="quiz-q">Question: What is the main operational purpose of the incident report?</div>
+        <button class="quiz-opt" onclick="evalQuiz(this, false, 'q8')">To automatically reboot the physical engine computer on delayed buses.</button>
+        <button class="quiz-opt" onclick="evalQuiz(this, true, 'q8')">To provide transit depot controllers with auditable compliance records.</button>
+        <button class="quiz-opt" onclick="evalQuiz(this, false, 'q8')">To train a custom deep neural network on municipal delay timestamps.</button>
+        <div id="q8-fb" class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- REFERENCES SECTION -->
+    <section id="ref-arch" class="lesson-section">
+      <span class="badge">Reference 0001</span>
+      <h1>Architecture Overview Cheat Sheet</h1>
+      <table>
+        <thead>
+          <tr>
+            <th>Module</th>
+            <th>Input</th>
+            <th>Output</th>
+            <th>Responsibility</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>app.py</code></td>
+            <td>User inputs</td>
+            <td>Web dashboard</td>
+            <td>Streamlit layout, purple CSS styling, and audio player widgets.</td>
+          </tr>
+          <tr>
+            <td><code>dataset_loader.py</code></td>
+            <td><code>routes.csv</code></td>
+            <td>DataFrame</td>
+            <td>Extracts 4,200+ Bangalore route numbers and long names.</td>
+          </tr>
+          <tr>
+            <td><code>delay_processor.py</code></td>
+            <td>Duration string</td>
+            <td>Severity string</td>
+            <td>Minor (&lt;10m), Moderate (&lt;30m), Critical (&ge;30m / Never).</td>
+          </tr>
+          <tr>
+            <td><code>ai_engine.py</code></td>
+            <td>Route, Cause, Delay</td>
+            <td>English text</td>
+            <td>Gemini Flash prompt, empathetic tone, no asterisks.</td>
+          </tr>
+          <tr>
+            <td><code>translator.py</code></td>
+            <td>English text</td>
+            <td>Kannada script</td>
+            <td>DeepTranslator with automated Gemini LLM fallback.</td>
+          </tr>
+          <tr>
+            <td><code>voice_generator.py</code></td>
+            <td>Text, language</td>
+            <td><code>.mp3</code> path</td>
+            <td>Regex markdown stripping + Google Text-to-Speech (gTTS).</td>
+          </tr>
+          <tr>
+            <td><code>dijkstra_route.py</code></td>
+            <td>Graph, Start, End</td>
+            <td>Shortest Path</td>
+            <td>Priority-queue Dijkstra algorithm across node network.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="ref-dijkstra" class="lesson-section">
+      <span class="badge">Reference 0002</span>
+      <h1>Dijkstra's Algorithm Cheatsheet</h1>
+      <pre><code>import heapq
+
+def dijkstra(graph, start, end):
+    pq = [(0, start, [])]  # (cost, node, path)
+    visited = set()
+
+    while pq:
+        cost, node, path = heapq.heappop(pq)
+        if node in visited: continue
+        visited.add(node)
+        path = path + [node]
+        if node == end: return cost, path
+
+        for neighbor, weight in graph[node].items():
+            if neighbor not in visited:
+                heapq.heappush(pq, (cost + weight, neighbor, path))
+    return None, None</code></pre>
+      <p><strong>Complexity:</strong> <code>O((V + E) log V)</code>. Requires non-negative edge weights.</p>
+    </section>
+
+    <section id="ref-gemini" class="lesson-section">
+      <span class="badge">Reference 0003</span>
+      <h1>Gemini Prompting & Fallback Cheatsheet</h1>
+      <pre><code># Model Cascade Loop for Free-Tier Quotas
+MODELS = ["gemini-flash-latest", "gemini-3.8-flash", "gemini-3.5-flash-lite"]
+
+def generate_with_fallback(prompt):
+    for m in MODELS:
+        try:
+            model = genai.GenerativeModel(m)
+            res = model.generate_content(prompt)
+            if res and res.text: return res.text.strip()
+        except Exception:
+            continue
+    return "Attention passengers. Service delayed. We regret the inconvenience."</code></pre>
+    </section>
+
+  </div>
+
+  <script>
+    function evalQuiz(btn, isCorrect, qId) {
+      const parent = btn.parentElement;
+      const fb = document.getElementById(qId + '-fb');
+      const buttons = parent.querySelectorAll('.quiz-opt');
+      buttons.forEach(b => { b.disabled = true; b.style.cursor = 'default'; });
+
+      if (isCorrect) {
+        btn.classList.add('correct');
+        fb.className = 'feedback show';
+        fb.style.background = 'var(--success-bg)';
+        fb.style.color = '#065f46';
+        fb.style.border = '1px solid var(--success-border)';
+        fb.innerHTML = '<strong>Correct!</strong> Well done.';
+      } else {
+        btn.classList.add('incorrect');
+        fb.className = 'feedback show';
+        fb.style.background = 'var(--error-bg)';
+        fb.style.color = '#991b1b';
+        fb.style.border = '1px solid var(--error-border)';
+        fb.innerHTML = '<strong>Not quite.</strong> Review the section above.';
+        buttons.forEach(b => {
+          if (b.getAttribute('onclick').includes('true')) b.classList.add('correct');
+        });
+      }
+    }
+
+    // Dynamic active state for navigation links on scroll
+    const links = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('section');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const top = section.offsetTop - 100;
+        if (pageYOffset >= top) {
+          current = section.getAttribute('id');
+        }
+      });
+      links.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + current) {
+          link.classList.add('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
